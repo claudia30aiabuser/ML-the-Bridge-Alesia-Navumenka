@@ -1,0 +1,27 @@
+# Para ejecutar los notebooks y los scripts de src/.
+# Versiones con las que está hecho el proyecto (diciembre de 2026).
+# Instalar con:   pip install -r requirements.txt
+#
+# La app de Streamlit tiene su propia lista, más corta: app_streamlit/requirements.txt
+
+# ---- datos ----
+pandas==3.0.6
+numpy==2.5.3
+scipy==1.18.1
+
+# ---- química ----
+rdkit==2026.9.2
+
+# ---- modelos ----
+scikit-learn==1.9.1
+catboost==1.2.10
+joblib==1.6.0
+
+# ---- gráficas ----
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.1.0
+
+# ---- para abrir los notebooks ----
+jupyter==1.1.1
+ipykernel==7.3.0

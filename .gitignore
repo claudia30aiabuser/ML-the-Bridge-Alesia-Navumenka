@@ -29,7 +29,7 @@ desktop.ini
 data/raw_data/
 
 # ---- Imagenes ---
-docs/img/
+docs/img/*
 docs/img_obsidian/
 docs/la presentacion en obsidian
 
@@ -52,3 +52,6 @@ docs/claude_roc_3d.html
 # ---- Logs de entrenamiento de CatBoost ----
 notebooks/catboost_info/
 
+!docs/img/agonistas_naturales.png
+!docs/img/agonistas_naturales_ergotamina.png
+!docs/img/antagonistas_naturales.png

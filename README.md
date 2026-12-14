@@ -17,6 +17,15 @@ las 100 primeras de la lista en vez de 100 al azar cambia mucho la cuenta.
 | recall de `Active` | **0,729** (con el 0,5 por defecto sería 0,129) |
 | las 100 primeras del ranking | **38 activas**: 8,3 veces mejor que ensayar al azar |
 
+## Instalar
+
+```
+pip install -r requirements.txt
+```
+
+Para los notebooks y los scripts de `src/`. La app de Streamlit tiene una lista más corta en
+`app_streamlit/requirements.txt`, por si solo se quiere desplegar ella.
+
 ## Arrancar la app
 
 ```
@@ -28,13 +37,37 @@ Desde la **raíz del repositorio**, no desde `app_streamlit/`. Tiene dos apartad
 químico, para ver el catálogo entero en 3D y la distribución de cualquier descriptor, y un
 predictor en vivo donde pegas un SMILES y calcula los descriptores en el momento.
 
+## Rehacer el proyecto desde cero
+
+Los notebooks son el desarrollo, con sus gráficas y sus decisiones explicadas. Lo mismo, sin
+gráficas y en tres órdenes, está en `src/`:
+
+```
+python src/raw_to_processed.py    # notebooks 01 y 02: limpieza y 224 descriptores de RDKit
+python src/training.py            # notebooks 03 y 04: split, GridSearch, umbral y los dos .pkl
+python src/evaluation.py          # notebook 04: las métricas sobre el test
+```
+
+Hay que lanzarlos desde la **raíz del repositorio**, y en ese orden: cada uno lee lo que escribe
+el anterior.
+
+| opción | para qué |
+|---|---|
+| `raw_to_processed.py --limite 200` | probar con 200 moléculas en vez de esperar ~45 min |
+| `raw_to_processed.py --solo-limpieza` | solo el notebook 01, es instantáneo |
+| `training.py --solo-split` | solo rehacer `train.csv` y `test.csv` |
+| `training.py --sin-grid` | usar los hiperparámetros que ya ganaron la búsqueda (~2 min) |
+| `evaluation.py --csv` | guardar además el ranking del test |
+
+El paso lento es el primero: 8 confórmeros 3D por molécula, unos 33 minutos para las 7.671.
+
 ## Qué hay aquí
 
 | carpeta | qué contiene |
 |---|---|
 | `notebooks/` | 01 carga y limpieza · 02 descriptores con RDKit · 03 exploración · 04 modelos supervisados · 05 no supervisado (PCA y clustering) |
 | `docs/memory.ipynb` | **la memoria del proyecto**: de dónde salen los datos, qué decisión se tomó en cada paso y por qué, y las conclusiones |
-| `src/descriptores.py` | calcula los 224 descriptores de un SMILES nuevo, igual que el notebook 02 |
+| `src/` | el proyecto en tres órdenes: `raw_to_processed.py`, `training.py` y `evaluation.py`, más `descriptores.py`, que calcula los 224 descriptores de un SMILES suelto y lo usa también el predictor de la app |
 | `models/` | `final_model.pkl` (entrenado con todo, lo usa el predictor) y `trained_model_rf.pkl` (solo con train, para las métricas honestas) |
 | `app_streamlit/` | la app, con su propio README |
 | `data/` | `train/`, `test/` y los intermedios ligeros |
@@ -57,12 +90,12 @@ receptor». Medido sobre este dataset:
 
 - las **10** moléculas con esqueleto de fluoresceína son `Active` **las 10**: son colorantes
   fluorescentes en un ensayo que mide fluorescencia;
-- **48** compuestos que el ensayo marcó como *Inhibitor* —bloquean el receptor— están etiquetados
-  `Inactive`, uno de ellos activo a 1 nM;
+- algunos compuestos marcados como *Inhibitor* —bloquean el receptor— están etiquetados
+  `Inactive`;
 - los compuestos con enlace carbono–metal son activos en un **45,5 %** frente al 4,59 % general.
 
 Está todo medido y desarrollado en la [memoria](docs/memory.ipynb). Rehacer el target cruzándolo
-con la columna `Phenotype` del ensayo es la primera mejora pendiente.
+con la columna `Phenotype` del ensayo es ***la primera mejora pendiente***.
 
 Y las probabilidades **no están calibradas**: un 0,7 significa «más prometedora que casi todas las
 demás», no «70 % de probabilidad». Lo que vale es la posición en la lista.
