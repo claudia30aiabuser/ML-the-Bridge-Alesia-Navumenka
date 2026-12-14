@@ -1,0 +1,13 @@
+# Versiones con las que funciona la app (las que hay instaladas al 26/11/2026).
+# Instalar con:   uv pip install -r app_streamlit/requirements.txt
+
+streamlit==1.67.0
+pandas==3.0.6
+numpy==2.5.3
+plotly==7.1.0
+
+# Para la página "Probar una molécula" (calcular descriptores y predecir).
+# Si solo se quiere enseñar el resto de páginas, estas tres se pueden quitar.
+scikit-learn==1.9.1
+joblib==1.6.0
+rdkit==2026.9.2

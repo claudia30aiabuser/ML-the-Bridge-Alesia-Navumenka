@@ -1,0 +1,217 @@
+{
+  "generado": "2026-11-30",
+  "dataset": {
+    "moleculas": 7671,
+    "descriptores": 163,
+    "descriptores_calculados": 224,
+    "train": 6136,
+    "test": 1535,
+    "reparto": {
+      "Inactive": 7319,
+      "Active": 352
+    },
+    "reparto_%": {
+      "Inactive": 95.4,
+      "Active": 4.6
+    },
+    "ensayo": "AID 1963587 (Tox21) · receptor 5-HT2A"
+  },
+  "target": {
+    "clases": [
+      "Inactive",
+      "Active"
+    ],
+    "nota": "352 moléculas activas frente a 7.319: una prevalencia del 4,6 %, que es lo que hace que la accuracy no valga como criterio.",
+    "siempre_no_activa_acierta_%": 95.4
+  },
+  "modelo": {
+    "nombre": "RandomForestClassifier",
+    "hiperparametros": {
+      "class_weight": "balanced",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 300
+    },
+    "preprocesado": [
+      {
+        "paso": "imputar",
+        "clase": "KNNImputer",
+        "detalle": "n_neighbors=3"
+      },
+      {
+        "paso": "transformar",
+        "clase": "FunctionTransformer",
+        "detalle": "arcsinh"
+      },
+      {
+        "paso": "escalar",
+        "clase": "MaxAbsScaler",
+        "detalle": ""
+      }
+    ],
+    "criterio_gridsearch": "roc_auc (ROC-AUC de Active)",
+    "linea_base_sin_afinar": {
+      "modelo": "3. Random forest 300",
+      "valor": 0.825
+    },
+    "cv_mejor": null,
+    "metricas_test": {
+      "ROC-AUC": 0.8623,
+      "PR-AUC Active": 0.3398,
+      "PR-AUC al azar": 0.0456,
+      "PR-AUC en CV sobre train": 0.825,
+      "recall Active (umbral)": 0.7286,
+      "precision Active (umbral)": 0.2452,
+      "recall Active (argmax)": 0.1286,
+      "precision Active (argmax)": 0.5
+    },
+    "por_clase_test": {
+      "Inactive": {
+        "n": 1465,
+        "roc_auc": 0.8623,
+        "pr_auc": 0.9898,
+        "pr_auc_azar": 0.9544
+      },
+      "Active": {
+        "n": 70,
+        "roc_auc": 0.8623,
+        "pr_auc": 0.3398,
+        "pr_auc_azar": 0.0456
+      }
+    },
+    "punto_trabajo": {
+      "umbral": 0.1867,
+      "senaladas_argmax": 18,
+      "aciertos_argmax": 9,
+      "senaladas": 208,
+      "aciertos": 51,
+      "perdidas": 19,
+      "recall": 0.7286,
+      "precision": 0.2452,
+      "ensayos_por_acierto": 4.1,
+      "placas_de_96": 2.2
+    },
+    "entrenado_con": "solo train (6136 moléculas)"
+  },
+  "cribado": [
+    {
+      "ensayadas": 25,
+      "activas": 10,
+      "acierto_%": 40.0,
+      "del_total_%": 14.3,
+      "enriquecimiento": 8.77
+    },
+    {
+      "ensayadas": 50,
+      "activas": 23,
+      "acierto_%": 46.0,
+      "del_total_%": 32.9,
+      "enriquecimiento": 10.09
+    },
+    {
+      "ensayadas": 100,
+      "activas": 38,
+      "acierto_%": 38.0,
+      "del_total_%": 54.3,
+      "enriquecimiento": 8.33
+    },
+    {
+      "ensayadas": 150,
+      "activas": 44,
+      "acierto_%": 29.3,
+      "del_total_%": 62.9,
+      "enriquecimiento": 6.43
+    },
+    {
+      "ensayadas": 200,
+      "activas": 51,
+      "acierto_%": 25.5,
+      "del_total_%": 72.9,
+      "enriquecimiento": 5.59
+    },
+    {
+      "ensayadas": 300,
+      "activas": 53,
+      "acierto_%": 17.7,
+      "del_total_%": 75.7,
+      "enriquecimiento": 3.87
+    }
+  ],
+  "total_activas_test": 70,
+  "medias_catalogo": {
+    "MolWt": 265.13,
+    "MolLogP": 2.12,
+    "TPSA": 55.92,
+    "qed": 0.54,
+    "FractionCSP3": 0.45,
+    "NumRotatableBonds": 4.02,
+    "NHOHCount": 1.31,
+    "InertialShapeFactor": 0.7,
+    "PBF": 0.68,
+    "AvgIpc": 2.29
+  },
+  "comparacion_modelos": {
+    "metrica": "ROC-AUC (media de 5 folds sobre train)",
+    "metrica_corta": "ROC-AUC",
+    "azar": 0.5,
+    "azar_texto": "lo que da ordenar al azar",
+    "valores": {
+      "1. Logistic Regressor 10": 0.7673,
+      "2. Decision Tree 5": 0.6732,
+      "3. Random forest 300": 0.825,
+      "4.1. Ada_Boost 150": 0.7598,
+      "4.2. Ada_Boost 150+5": 0.7867,
+      "5. Grad_Boost 300": 0.7943,
+      "6. Hist_Grad_Boost 300": 0.8054,
+      "7. Cat_Boost 300": 0.8085
+    },
+    "desviaciones": {
+      "1. Logistic Regressor 10": 0.0258,
+      "2. Decision Tree 5": 0.0256,
+      "3. Random forest 300": 0.0115,
+      "4.1. Ada_Boost 150": 0.0253,
+      "4.2. Ada_Boost 150+5": 0.0216,
+      "5. Grad_Boost 300": 0.0147,
+      "6. Hist_Grad_Boost 300": 0.0261,
+      "7. Cat_Boost 300": 0.0146
+    }
+  },
+  "no_supervisado": {
+    "generado_por": "notebooks/05_with_nonsupervised.ipynb",
+    "moleculas": 7671,
+    "descriptores": 163,
+    "componentes_usadas": 3,
+    "componentes_totales": 163,
+    "var_pc1": 10.69,
+    "var_pc1a3": 19.51,
+    "pcs_para_50": 20,
+    "pcs_para_95": 100,
+    "corr_pc1_molwt": 0.905,
+    "mejor_d_componente": 0.339,
+    "mejor_d_3d_componente": 0.736,
+    "k_elegido": 2,
+    "silueta_k_elegido": 0.388,
+    "k_alternativo": 4,
+    "silueta_k_alt": 0.298,
+    "dbscan_eps": 1.08,
+    "dbscan_min_samples": 10,
+    "dbscan_grupos": 8,
+    "dbscan_ruido_%": 9.58,
+    "dbscan_ruido_activas_%": 6.26,
+    "dbscan_ruido_enriquecimiento": 1.36,
+    "ari_kmeans_activity": 0.0195,
+    "ari_dbscan_activity": 0.0215,
+    "ari_azar": 0.0035,
+    "mejor_enriquecimiento_kmeans": 1.39
+  },
+  "limitaciones": {
+    "tags_3d_p": "1,1 × 10⁻¹⁴",
+    "activas_3d_dudoso_%": 23.0,
+    "inactivas_3d_dudoso_%": 9.6,
+    "scaffold_split_roc": 0.794,
+    "split_aleatorio_roc": 0.833,
+    "test_comparte_esqueleto_%": 52.8
+  }
+}

@@ -1,0 +1,54 @@
+# Las rutas van SIN "../": un patron de .gitignore se interpreta desde la carpeta
+# donde esta el fichero, y git no resuelve "..". Una regla con ../ no ignora nada.
+
+# ---- Python ----
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# ---- Entornos virtuales ----
+.venv/
+venv/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Streamlit: las claves del despliegue NUNCA se suben ----
+.streamlit/secrets.toml
+
+# ---- Windows y editores ----
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Datos crudos (39,5 MB) ----
+# Se descargan de PubChem, ensayo AID 1963587. El README dice como.
+data/raw_data/
+
+# ---- Imagenes ---
+docs/img/
+docs/img_obsidian/
+docs/la presentacion en obsidian
+
+# ---- Intermedios pesados (31 MB) ----
+# 02_...csv lo regenera el notebook 02; de el salen train.csv y test.csv, que si suben.
+data/processed/02_moleculas_descript_2D3D.csv
+# pruebas viejas que ya no usa nada
+data/processed/con3DyNANs_porsiacaso.csv
+data/processed/descriptores3D_1rageneracion.csv
+
+# ---- Notebooks ----
+notebooks/supervised_with_PCA.ipynb
+
+# --- sugerencias de Claude para futuro ---
+docs/claude_descriptores_vectoriales_rdkit.md
+docs/claude_scaffold_split.md
+# visualizacion de ROC en 3D
+docs/claude_roc_3d.html   
+
+# ---- Logs de entrenamiento de CatBoost ----
+notebooks/catboost_info/
+

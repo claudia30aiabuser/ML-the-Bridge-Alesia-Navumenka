@@ -1,0 +1,12 @@
+# Tema de la app. Los mismos colores que las figuras de plotly de los notebooks,
+# para que el fondo de los gráficos no haga recuadro sobre la página.
+[theme]
+base = "dark"
+backgroundColor = "#2a2f38"
+secondaryBackgroundColor = "#333a45"
+textColor = "#cfd4dd"
+primaryColor = "#5ec8f0"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
